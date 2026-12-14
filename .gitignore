@@ -1,0 +1,9 @@
+.build/
+.DS_Store
+*.dSYM/
+*.app/
+__pycache__/
+*.pyc
+.swiftpm/
+xcuserdata/
+Tests/symbols-*.png

@@ -1,0 +1,94 @@
+<p align="center"><img src="docs/icon.png" width="94" alt="RibbonKeys app icon"></p>
+<h1 align="center">RibbonKeys for Mac</h1>
+<p align="center"><strong>Windows-style ribbon shortcuts for Microsoft Excel on macOS.</strong><br>Tap <kbd>⌥ Option</kbd>, read the letters over the ribbon, then type the command you want.</p>
+<p align="center"><a href="#install">Install</a> · <a href="docs/Shortcuts.md">Shortcut reference</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="docs/Review.md">Testing and code review</a></p>
+
+![Select a cell and tap Option, H, O, I to AutoFit Column Width. The Format list displays keys and icons.](docs/autofit.svg)
+
+## Try it in a blank workbook
+
+Enter a long label in A1, press Return and select A1 again. Tap and release **Option**. Press **H** for Home, then **O** for Format. Pause to read the list. Press **I** or click **AutoFit Column Width**. Excel should widen column A and leave A1 selected.
+
+Press one letter at a time. Visible hints stay open while you decide. **Esc** goes back through the helper levels and **Backspace** removes the last letter. Tap Option again or click outside the helper to cancel. To go faster, hold Option while pressing the first tab letter, release it, then finish the sequence.
+
+## Install
+
+You need a Mac running macOS 13 or later, a recent Swift toolchain from Xcode or its Command Line Tools, and desktop Excel. The mappings use English Office labels and US keyboard positions.
+
+1. Run `xcode-select --install` if the Command Line Tools are missing.
+2. Build a copy for your Mac.
+
+   ```sh
+   git clone https://github.com/noahsilv/RibbonKeys.git
+   cd RibbonKeys
+   make app
+   open .build
+   ```
+
+3. Quit any existing RibbonKeys or AltKeysLite helper from its **⌥** menu. Drag **RibbonKeys.app** into **Applications** or **~/Applications** before opening it. Look for **⌥** in the menu bar.
+4. In **System Settings → Privacy & Security**, enable **RibbonKeys** under **Accessibility**. Some macOS versions call this **Device Control and Data Access**. Check that the **⌥** menu says **Active**. Leave Input Monitoring alone unless macOS specifically requests it.
+5. If Excel’s own KeyTips already use Option, choose a different trigger for them or turn off the native Excel trigger. Two controllers on the same key can make the tips flash or send a letter to the wrong place.
+
+The build is signed locally for the current architecture. It has no Developer ID or notarization. You can inspect [the Swift source](Sources/RibbonKeys.swift) and [the build steps](Makefile) before granting access. The build never installs the app, adds a login item or changes your permissions.
+
+## Useful sequences
+
+Tap **Option** once before each row. Spaces show the order of the keys.
+
+| Keys | What happens |
+| --- | --- |
+| `H O I` | AutoFit the selected column widths |
+| `H O A` | AutoFit the selected row heights |
+| `H O U` | Show Hide & Unhide choices |
+| `H E` | Show the Clear menu. **A** clears everything in the selection, including formatting. |
+| `H F I D` | Fill down |
+| `H F D F` | Open Find |
+| `H S F` | Toggle AutoFilter |
+| `P` | Show Page Layout hints |
+| `P O L` | Choose landscape orientation |
+| `P V G` | Toggle gridlines on screen |
+| `P P G` | Toggle printed gridlines |
+| `W F T` | Freeze the top row |
+
+[Browse all 593 bindings](docs/Shortcuts.md), including aliases, across Home, Insert, Draw, Page Layout, Formulas, Data, Review, View and Automate. Available commands depend on the workbook, Excel version, selection and subscription.
+
+## How the helper works
+
+- **Ribbon letters.** One transparent panel draws the hints over Excel’s controls. Ribbon reads run off the keyboard callback and request control attributes in batches.
+- **Clickable lists.** Fourteen helper lists use a separate panel that leaves keyboard focus in Excel. Each row has a key, icon and title. The app looks up images in the installed Excel bundle and uses SF Symbols or its own drawings when an image is missing. No Office image library is bundled.
+- **Command selection.** Menu-bar actions require a single matching item at each level. AutoFit invokes **Format → Column → AutoFit Selection**. Queued actions check the foreground process and workbook, and cancellation invalidates pending commands. An action already accepted by Excel may still finish.
+
+### Other Office apps
+
+Excel is the primary target. PowerPoint retains experimental support for shared ribbon controls. **Word uses Microsoft’s own KeyTips.** RibbonKeys passes Word’s keyboard events through. If your Word version supports KeyTips, choose Option as the trigger in Word’s Accessibility settings.
+
+### Privacy
+
+The macOS Accessibility grant is powerful. RibbonKeys uses a session keyboard handler for modifier changes and key-down events and a mouse monitor for cancellation. It checks the frontmost application before routing shortcuts. It reads Office controls locally, including menu titles and window details. The app has no telemetry, network client, clipboard capture or keystroke log. Some commands, such as Copy and Paste, invoke the corresponding Office shortcuts in the target process.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| No letters on Option | Select a cell, finish any edit, check the **⌥** menu for **Active** and make sure the ribbon is visible. |
+| Enabled in settings, inactive after a rebuild | A local rebuild can change the signature. Remove only the old RibbonKeys entry and add the copy you actually launch. The helper retries automatically. **Keyboard unavailable, retrying…** means macOS has granted access but the handler is still unavailable. |
+| Two sets of letters or a flashing menu | Use one Option trigger in Excel. Quit older shortcut helpers and check Excel’s native KeyTips setting. |
+| A command is unavailable | Try a blank workbook with the ribbon expanded. A protected sheet, open dialog, localized label or missing Office feature can prevent a match. |
+| The app says another helper is running | Quit that copy from its menu bar and reopen RibbonKeys. It does not terminate other apps. |
+
+To remove RibbonKeys, quit it from the **⌥** menu, delete the app, and remove its Accessibility entry if desired.
+
+## Development
+
+```sh
+make check                         # Validate Info.plist and type-check Swift
+make test                          # Run the local macOS regression suite
+make app                           # Build and verify .build/RibbonKeys.app
+python3 Scripts/Shortcuts.py       # Refresh the reference after mapping changes
+```
+
+The tests use Python 3, simulated Office controls and offscreen AppKit views. They don’t type into your documents. Physical Option handling, menu timing and Excel behavior still need [a live check in a disposable workbook](docs/Review.md#manual-smoke-test).
+
+## Credits and license
+
+RibbonKeys is an independent adaptation of [AltKeysLite by Complex Studio](https://github.com/lelee9/excel-alt-keys-mac/tree/bc0f8651286ae4a9fda7b9a98af850dc5086b70d). It retains the original [MIT license](LICENSE). Microsoft and Apple are not affiliated with this project.
