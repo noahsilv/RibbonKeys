@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>RibbonKeys for Mac</title>
+    <welcome file="Welcome.html" mime-type="text/html"/>
+    <conclusion file="Finish.html" mime-type="text/html"/>
+    <options customize="never" require-scripts="false" hostArchitectures="{arch}"/>
+    <domains enable_anywhere="false" enable_localSystem="false" enable_currentUserHome="true"/>
+    <volume-check>
+        <allowed-os-versions><os-version min="{minimum}"/></allowed-os-versions>
+    </volume-check>
+    <choices-outline><line choice="app"/></choices-outline>
+    <choice id="app" title="RibbonKeys" visible="false">
+        <pkg-ref id="{identifier}"/>
+    </choice>
+    <pkg-ref id="{identifier}" version="{version}" onConclusion="none">RibbonKeys.pkg</pkg-ref>
+</installer-gui-script>

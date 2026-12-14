@@ -7,3 +7,16 @@ __pycache__/
 .swiftpm/
 xcuserdata/
 Tests/symbols-*.png
+
+# Local distribution artifacts and signing material
+*.pkg
+*.dmg
+*.p8
+*.p12
+*.pfx
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*

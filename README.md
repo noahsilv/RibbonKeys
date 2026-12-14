@@ -13,23 +13,43 @@ Press one letter at a time. Visible hints stay open while you decide. **Esc** go
 
 ## Install
 
-You need a Mac running macOS 13 or later, a recent Swift toolchain from Xcode or its Command Line Tools, and desktop Excel. The mappings use English Office labels and US keyboard positions.
+Use desktop Excel on macOS 13 or later. RibbonKeys matches English Office labels and US keyboard positions.
 
-1. Run `xcode-select --install` if the Command Line Tools are missing.
-2. Build a copy for your Mac.
+### Download for Apple silicon
 
-   ```sh
-   git clone https://github.com/noahsilv/RibbonKeys.git
-   cd RibbonKeys
-   make app
-   open .build
-   ```
+Choose **one** download. Quit any running copy of RibbonKeys or AltKeysLite from its **⌥** menu first. Excel can stay open.
 
-3. Quit any existing RibbonKeys or AltKeysLite helper from its **⌥** menu. Drag **RibbonKeys.app** into **Applications** or **~/Applications** before opening it. Look for **⌥** in the menu bar.
-4. In **System Settings → Privacy & Security**, enable **RibbonKeys** under **Accessibility**. Some macOS versions call this **Device Control and Data Access**. Check that the **⌥** menu says **Active**. Leave Input Monitoring alone unless macOS specifically requests it.
-5. If Excel’s own KeyTips already use Option, choose a different trigger for them or turn off the native Excel trigger. Two controllers on the same key can make the tips flash or send a letter to the wrong place.
+| Download | How to install |
+| --- | --- |
+| [Installer (.pkg)](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/RibbonKeys-1.0-arm64-unsigned.pkg) | Double-click the package and follow the prompts. It installs only for your account in `~/Applications`. In Finder, press **⌘⇧G** to go to that folder. |
+| [Disk image (.dmg)](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/RibbonKeys-1.0-arm64-unsigned.dmg) | Open the image, drag **RibbonKeys** to **Applications**, then eject the image. |
 
-The build is signed locally for the current architecture. It has no Developer ID or notarization. You can inspect [the Swift source](Sources/RibbonKeys.swift) and [the build steps](Makefile) before granting access. The build never installs the app, adds a login item or changes your permissions.
+**Signing status for v1.0**
+
+The app has a local ad hoc signature. Both downloads are unsigned and have no Apple notarization ticket. macOS may block them. If it does, [build from source](#build-from-source). Leave your Mac’s security protections enabled.
+
+[Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/v1.0) · [SHA-256 checksums](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/SHA256SUMS.txt) · [Package verification and signing](docs/Distribution.md)
+
+### Build from source
+
+This works on Apple silicon and is the source option for Intel Macs. Install a current Swift toolchain with `xcode-select --install` if needed.
+
+```sh
+git clone https://github.com/noahsilv/RibbonKeys.git
+cd RibbonKeys
+make app
+open .build
+```
+
+Quit older helpers before copying **RibbonKeys.app** into **Applications** or **~/Applications**. The build runs locally and signs for your current architecture. It leaves installation and permissions to you.
+
+### First launch
+
+1. Open **RibbonKeys** from the folder where you installed it. Look for **⌥** in the menu bar.
+2. In **System Settings → Privacy & Security**, enable **RibbonKeys** under **Accessibility**. Some macOS versions call this **Device Control and Data Access**. Check that the **⌥** menu says **Active**. Leave Input Monitoring alone unless macOS specifically requests it.
+3. If Excel’s own KeyTips use Option, choose a different trigger for them or turn off the native Excel trigger. Two controllers on the same key can make tips flash or send a letter to the wrong place.
+
+You can inspect [the Swift source](Sources/RibbonKeys.swift), [build steps](Makefile) and [packaging script](Scripts/Package.py) before granting access. The installer includes no scripts and adds no login item.
 
 ## Useful sequences
 
@@ -84,6 +104,7 @@ To remove RibbonKeys, quit it from the **⌥** menu, delete the app, and remove 
 make check                         # Validate Info.plist and type-check Swift
 make test                          # Run the local macOS regression suite
 make app                           # Build and verify .build/RibbonKeys.app
+make package                       # Build and inspect the installer and disk image
 python3 Scripts/Shortcuts.py       # Refresh the reference after mapping changes
 ```
 

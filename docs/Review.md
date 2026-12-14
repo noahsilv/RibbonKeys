@@ -28,9 +28,12 @@ Use macOS, Xcode Command Line Tools and the system Python 3. From the project ro
 | [Menu controls](../Tests/test-helper-controls.py) | All 196 ordered list transitions, 2,296 row callbacks, 9,184 hit tests and 2,354 checks of inactive rows. |
 | [Ribbon drawing](../Tests/test-ribbon-drawing.py) | 459 badge positions across three simulated display layouts, including a monitor to the left and one above the main display. |
 | [Symbols](../Tests/test-menu-symbols.py) | Offscreen AppKit drawings in light and dark mode for 82 rows, including a nested list. Missing Office images fall back to locally drawn symbols. Generated previews are ignored by Git. |
+| [Packaging](../Tests/test-package.py) | Fake certificates and simulated Apple responses check missing credentials, mismatched teams, acceptance and rejection. Changed payloads and unexpected symlinks are rejected. |
 | [Reference](../Scripts/Shortcuts.py) | `--check` rejects duplicate bindings and a shortcut reference that no longer matches the action table. |
 
 The tests extract Swift code from [the app](../Sources/RibbonKeys.swift) and substitute data-only stand-ins for keyboard events and Office controls. The drawing checks also use offscreen rendering. None of these tests install or launch a keyboard handler. An expected diagnostic for a missing Background control checks that a second workbook is left alone.
+
+Run `make package` to [inspect both local downloads](Distribution.md#build-both-formats) without installing them. This is a separate check from the simulated signing tests.
 
 ## Manual smoke test
 
