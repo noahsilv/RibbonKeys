@@ -1,0 +1,106 @@
+{
+  "slides": {
+    "Home": [
+      "m=Paste|Copy|New Slide|Interactive Slide|Layout|Section|Character Spacing|Change Case|Text Highlight Color|Font Color|Bullets|Numbering|Line Spacing|Columns|Text Direction|Align Text|Convert to SmartArt|Picture|Shapes|Arrange|Quick Styles|Shape Fill|Shape Outline;b=Cut|Reset|Increase Font Size|Decrease Font Size|Clear Formatting|Promote|Demote|Add‑ins|Copilot Chat;t=Format|Bold|Italic|Underline|Strikethrough|Superscript|Subscript|Align Left|Center|Align Right|Justify|Text Box|Design Suggestions;c=Font:|Font Size:",
+      0,
+      0
+    ],
+    "Insert": [
+      "m=New Slide|Interactive Slide|Table|Pictures|Screenshot|Shapes|3D Models|SmartArt|Chart|Zoom|WordArt|Equation|Video|Audio;b=Cameo|Icons|Link|Action|Comment|Header & Footer|Date & Time|Slide Number|Object|Symbol|Copilot Chat;t=Text Box",
+      0,
+      0
+    ],
+    "Draw": [
+      "t=Draw|Lasso Select;m=Eraser|Add;b=Ink to Text|Ink to Shape|Ink to Math|Copilot Chat;w=Draw with Trackpad",
+      5,
+      0
+    ],
+    "Design": [
+      "m=show more items|Variants|Colors|Fonts|Background Styles|Layout|Slide Size;t=Design Suggestions;b=Copilot Chat",
+      20,
+      1
+    ],
+    "Transitions": [
+      "b=Preview|Apply To All|Copilot Chat;m=show more items|Effect Options;s=Duration:|Automatically;p=Sound:;k=On Mouse Click|After:",
+      40,
+      0
+    ],
+    "Animations": [
+      "m=Preview|show more items|show more items|Exit Effects|Path Animation|Effect Options|Trigger;t=Animation Pane|Animation Painter;p=Start:;s=Duration:;b=Copilot Chat",
+      0,
+      0
+    ],
+    "Slide Show": [
+      "b=Play from Start|Play from Current Slide|Presenter View|Rehearse with Coach|Set Up Slide Show|Hide Slide|Rehearse Timings|Copilot Chat;m=Custom Show|Record|Subtitle Settings;k=Keep Slides Updated|Play Narrations|Use Timings|Show Media Controls|Always Use Subtitles",
+      0,
+      0
+    ],
+    "Record": [
+      "b=Cameo|From Beginning|From Current Slide|Learn More|Copilot Chat;m=Clear Recording|Reset to Cameo",
+      0,
+      0
+    ],
+    "Review": [
+      "t=Spelling|Thesaurus|Show Changes|Always Open Read-Only;m=Check Accessibility|Delete|Show Comments|Restrict Permission|Hide Ink;b=Translate|Language|Mark All as Read|New Comment|Previous|Next|Copilot Chat",
+      0,
+      0
+    ],
+    "View": [
+      "t=Normal|Outline View|Slide Sorter|Notes Page|Slide Master|Handout Master|Notes Master|Notes;b=Reading View|Zoom|Fit to Window|Macros|Copilot Chat;k=Ruler|Gridlines|Guides",
+      0,
+      0
+    ],
+    "Shape Format": [
+      "m=Shapes|Edit Shape|Merge Shapes|show more items|Shape Fill|Shape Outline|Shape Effects|show more items|Text Fill|Text Outline|Text Effects|Bring Forward|Send Backward|Reorder Objects|Align|Group|Rotate;t=Text Box|Alt Text|Selection Pane;s=Height:|Width:;k=Lock Aspect Ratio;b=Format Pane|Copilot Chat",
+      28,
+      0
+    ]
+  },
+  "word": {
+    "Home": [
+      "m=Paste|Change Case|Underline|Text Effects|Text Highlight Color|Font Color|Bullets|Numbering|Multilevel List|Line and Paragraph Spacing|Shading|Borders|Styles;b=Cut|Copy|Grow Font|Shrink Font|Clear Formatting|Decrease Indent|Increase Indent|Sort|Add‑ins|Editor|Copilot Chat;t=Format|Bold|Italic|Strikethrough|Subscript|Superscript|Show formatting marks|Align Left|Center|Align Right|Justify|Styles Pane|Dictate;c=Font:|Font Size:",
+      0,
+      2
+    ],
+    "Insert": [
+      "m=Pages|Table|Pictures|Shapes|3D Models|SmartArt|Chart|Screenshot|Media|Links|Header|Footer|Page Number|Text|Equation;b=Icons|Comment|Advanced Symbol|Copilot Chat",
+      0,
+      0
+    ],
+    "Draw": [
+      "t=Draw;m=Eraser|Add;w=Draw with Trackpad;b=Copilot Chat",
+      5,
+      0
+    ],
+    "Design": [
+      "m=Themes|show more items|Colors|Fonts|Paragraph Spacing|Page Color;b=Set as Default|Watermark|Page Borders|Copilot Chat",
+      13,
+      0
+    ],
+    "Layout": [
+      "m=Margins|Orientation|Size|Columns|Breaks|Line Numbers|Hyphenation|Position|Wrap Text|Bring Forward|Send Backward|Align|Group|Rotate;s=Left:|Right:|Before:|After:;t=Selection Pane;b=Copilot Chat",
+      0,
+      0
+    ],
+    "References": [
+      "m=Table of Contents|Add Text|Next Footnote|Bibliography|Change Provider;b=Update Table|Insert Footnote|Insert Endnote|Show Notes|Insert Citation|Insert Caption|Insert Table of Figures|Update Table|Cross-reference|Mark Entry|Insert Index|Update Index|Mark Citation|Insert Table of Authorities|Update Table|Copilot Chat;t=Citations;p=Style:",
+      0,
+      0
+    ],
+    "Mailings": [
+      "b=Envelopes|Labels|Edit Recipient List|Filter Recipients|Update Labels|First|Previous|Next|Last|Find Recipient|Copilot Chat;m=Start Mail Merge|Select Recipients|Insert Merge Field|Rules|Finish & Merge;t=Preview Results;e=Record:|From|To;p=Merge Range",
+      0,
+      0
+    ],
+    "Review": [
+      "b=Editor|Word Count|Read Aloud|Language|Copilot Chat;m=Spelling and Grammar|Translate|Comments|Tracking|Changes|Compare|Protect|Hide Ink;t=Thesaurus|Check Accessibility|Reviewing",
+      0,
+      0
+    ],
+    "View": [
+      "t=Print Layout|Web Layout|Outline|Draft|Focus|Immersive Reader|Switch Modes;k=Ruler|Gridlines|Navigation Pane;b=Zoom|Zoom to 100%|One Page|Multiple Pages|Page Width|New Window|Arrange All|Split|Copilot Chat;m=Switch Windows|Macros",
+      0,
+      0
+    ]
+  }
+}

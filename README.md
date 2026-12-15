@@ -1,7 +1,20 @@
 <p align="center"><img src="docs/icon.png" width="94" alt="RibbonKeys app icon"></p>
 <h1 align="center">RibbonKeys for Mac</h1>
-<p align="center"><strong>Windows-style ribbon shortcuts for Microsoft Excel on macOS.</strong><br>Tap <kbd>⌥ Option</kbd>, read the letters over the ribbon, then type the command you want.</p>
-<p align="center"><a href="#install">Install</a> · <a href="docs/Shortcuts.md">Shortcut reference</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="docs/Review.md">Testing and code review</a></p>
+<p align="center"><strong>Windows-style ribbon shortcuts for Mac, with an Office preview for Word and PowerPoint.</strong><br>Tap <kbd>⌥ Option</kbd>, read the letters over the ribbon, then type the command you want.</p>
+<p align="center"><a href="#choose-your-mac-helper">Choose a helper</a> · <a href="docs/Shortcuts.md">Shortcut reference</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="docs/Review.md">Testing and code review</a></p>
+
+## Choose your Mac helper
+
+| What you use | Download | Quick start |
+| --- | --- | --- |
+| Excel, with an installer or drag-and-drop disk image | [RibbonKeys 1.0](#install) | Option → H → O → I to AutoFit a column |
+| PowerPoint, Word, Excel, OneNote or a separate Outlook compose window | [AltKeysLite 1.1.0 Office preview](AltKeysLite/README.md) · [Installer for Apple silicon](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-2026.12.15-office-preview-arm64-unsigned.pkg) | Option → H → G → A for PowerPoint alignment |
+
+**Run one helper at a time.** AltKeysLite pauses while RibbonKeys is open. Each helper has its own app name and Accessibility entry. An update may require you to reapprove the updated app. Both downloads use local ad hoc app signatures. The installers are unsigned and have no Apple notarization ticket.
+
+[Office preview release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0-preview.1) · [Searchable Word and PowerPoint guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Preview source and tests](AltKeysLite/)
+
+## RibbonKeys for Excel
 
 ![Select a cell and tap Option, H, O, I to AutoFit Column Width. The Format list displays keys and icons.](docs/autofit.svg)
 
@@ -80,7 +93,7 @@ Tap **Option** once before each row. Spaces show the order of the keys.
 
 ### Other Office apps
 
-Excel is the primary target. PowerPoint retains experimental support for shared ribbon controls. **Word uses Microsoft’s own KeyTips.** RibbonKeys passes Word’s keyboard events through. If your Word version supports KeyTips, choose Option as the trigger in Word’s Accessibility settings.
+In RibbonKeys 1.0, Excel is the primary target. PowerPoint support is experimental. For Word and expanded PowerPoint navigation, see the [AltKeysLite preview](AltKeysLite/README.md). **RibbonKeys 1.0 leaves Word to Microsoft’s own KeyTips.** RibbonKeys passes Word’s keyboard events through. If your Word version supports KeyTips, choose Option as the trigger in Word’s Accessibility settings.
 
 ### Privacy
 
