@@ -1,22 +1,8 @@
 # Distribution for macOS
 
-Both downloads contain the same RibbonKeys.app. The [installer](../Resources/Distribution.xml) offers the current user’s home folder as its only destination. After installing, look for `~/Applications/RibbonKeys.app`. The disk image lets you choose another folder. Quit previous copies first. Keep the app in one location so the Accessibility entry points to the copy you run.
+[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.dmg) · [AltKeysLite installation instructions](../AltKeysLite/README.md#install-or-update)
 
-## Verify a download
-
-Download [SHA256SUMS.txt](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/SHA256SUMS.txt) into the same directory as the file you chose. In Terminal, change to that directory. For the installer, run
-
-```sh
-grep -F '  RibbonKeys-1.0-arm64-unsigned.pkg' SHA256SUMS.txt | shasum -a 256 -c -
-```
-
-For the disk image, run
-
-```sh
-grep -F '  RibbonKeys-1.0-arm64-unsigned.dmg' SHA256SUMS.txt | shasum -a 256 -c -
-```
-
-Look for **OK** and the expected filename. A checksum verifies that your download matches the published bytes. Apple’s Developer ID and notarization provide separate checks for publisher identity and software safety.
+## Legacy RibbonKeys source builds
 
 ## Build both formats
 

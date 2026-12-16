@@ -1,22 +1,16 @@
-<p align="center"><img src="docs/icon.png" width="94" alt="RibbonKeys app icon"></p>
-<h1 align="center">RibbonKeys for Mac</h1>
-<p align="center"><strong>Windows-style ribbon shortcuts for Mac, with an Office preview for Word and PowerPoint.</strong><br>Tap <kbd>⌥ Option</kbd>, read the letters over the ribbon, then type the command you want.</p>
-<p align="center"><a href="#choose-your-mac-helper">Choose a helper</a> · <a href="docs/Shortcuts.md">Shortcut reference</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="docs/Review.md">Testing and code review</a></p>
+# AltKeysLite for Mac
 
-**[Download AltKeysLite 1.1.0 for Apple silicon](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0.pkg)** · Developer ID signed and Apple notarized · [Install or update](AltKeysLite/README.md#install-or-update)
+Windows-style ribbon shortcuts for Microsoft Office. For Apple silicon Macs running macOS 13 or later.
 
-## Choose your Mac helper
+[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.dmg)
 
-| What you use | Download | Quick start |
-| --- | --- | --- |
-| Excel, with an installer or drag-and-drop disk image | [RibbonKeys 1.0](#install-ribbonkeys-10) | Option → H → O → I to AutoFit a column |
-| PowerPoint, Word, Excel, OneNote or a separate Outlook compose window | [AltKeysLite 1.1.0 Office preview](AltKeysLite/README.md) · [Installer for Apple silicon](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0.pkg) | Option → H → G → A for PowerPoint alignment |
+Choose either format. Both contain the same Developer ID–signed app and carry Apple notarization tickets. The PKG installs into your home Applications folder. With the DMG, drag AltKeysLite there yourself.
 
-**Run one helper at a time.** AltKeysLite pauses while RibbonKeys is open. Each helper has its own app name and Accessibility entry. An update may require you to reapprove the updated app. Apple notarized the Developer ID–signed AltKeysLite installer. The separate RibbonKeys 1.0 installer is unsigned.
+[Installation and shortcuts](AltKeysLite/README.md)
 
-[AltKeysLite 1.1.0 release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0) · [Searchable Word and PowerPoint guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Preview source and tests](AltKeysLite/)
+## Legacy RibbonKeys source
 
-## RibbonKeys for Excel
+The sections below document the retired RibbonKeys 1.0 project for developers.
 
 ![Select a cell and tap Option, H, O, I to AutoFit Column Width. The Format list displays keys and icons.](docs/autofit.svg)
 
@@ -25,25 +19,6 @@
 Enter a long label in A1, press Return and select A1 again. Tap and release **Option**. Press **H** for Home, then **O** for Format. Pause to read the list. Press **I** or click **AutoFit Column Width**. Excel should widen column A and leave A1 selected.
 
 Press one letter at a time. Visible hints stay open while you decide. **Esc** goes back through the helper levels and **Backspace** removes the last letter. Tap Option again or click outside the helper to cancel. To go faster, hold Option while pressing the first tab letter, release it, then finish the sequence.
-
-## Install RibbonKeys 1.0
-
-Use desktop Excel on macOS 13 or later. RibbonKeys matches English Office labels and US keyboard positions.
-
-### Download for Apple silicon
-
-Choose **one** download. Quit any running copy of RibbonKeys or AltKeysLite from its **⌥** menu first. Excel can stay open.
-
-| Download | How to install |
-| --- | --- |
-| [Installer (.pkg)](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/RibbonKeys-1.0-arm64-unsigned.pkg) | Double-click the package and follow the prompts. It installs only for your account in `~/Applications`. In Finder, press **⌘⇧G** to go to that folder. |
-| [Disk image (.dmg)](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/RibbonKeys-1.0-arm64-unsigned.dmg) | Open the image, drag **RibbonKeys** to **Applications**, then eject the image. |
-
-**Signing status for v1.0**
-
-RibbonKeys 1.0 has a local ad hoc signature. Its two downloads are unsigned and have no Apple notarization ticket. macOS may block them. If it does, [build from source](#build-from-source). Leave your Mac’s security protections enabled.
-
-[Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/v1.0) · [SHA-256 checksums](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/SHA256SUMS.txt) · [Package verification and signing](docs/Distribution.md)
 
 ### Build from source
 

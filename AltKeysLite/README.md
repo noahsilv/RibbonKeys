@@ -2,13 +2,13 @@
 
 **Office preview 1.1.0** · Apple silicon · macOS 13 or later · English Office ribbons
 
-[Download the notarized installer](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0.pkg) · [Search shortcuts offline](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0)
+[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.dmg) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0)
 
 Tap and release <kbd>⌥ Option</kbd> in Office, then press the letters one at a time. Pause to read the icons. For example, select three PowerPoint shapes and type **H G A L** to line up their left edges. In Word, **H K 5** selects 1.5 line spacing.
 
 The **⌥** menu appears while PowerPoint, Word, Excel, OneNote or Outlook is in front. Switching away hides it and releases the keyboard handler. In Outlook, shortcuts require a recognized separate compose window. The app stays running so it can reconnect when Office returns.
 
-**Choose one helper.** This preview installs as AltKeysLite and updates an existing copy of that app. Quit [RibbonKeys](../README.md) before starting AltKeysLite. The Excel-focused RibbonKeys release remains available separately.
+**Choose one helper.** This preview installs as AltKeysLite and updates an existing copy of that app. Quit [RibbonKeys](../README.md) before starting AltKeysLite. Run only one shortcut helper at a time.
 
 **What was checked.** macOS registered one enabled keyboard handler for each foreground test app in turn, first Word and then PowerPoint. It released the handler outside Office. Tests exercised 478 ribbon positions with simulated input, including 111 variable gallery entries represented by placeholders. These checks did not send a physical Option press. Outlook compose was tested in simulation only. See [test coverage](tests/README.md).
 
@@ -88,8 +88,8 @@ Accessibility lets AltKeysLite inspect Office window titles, controls and menu l
 AltKeysLite 1.1.0 supports **Apple silicon and macOS 13 or later**. Apple notarized the Developer ID–signed app and installer.
 
 1. Quit RibbonKeys if it is running. Keep a copy of any working `~/Applications/AltKeysLite.app`. With an Office app in front, use the ⌥ menu to quit your existing helper. Leave Office running.
-2. Open the downloaded package in Finder and follow Installer. To verify the download, run `shasum -a 256 AltKeysLite-1.1.0.pkg` and compare the result with `99ab6be11568c2c37ef25b36a5981f925d577329eb782d186f4fbed455116f26`.
-3. Open `/Applications/AltKeysLite.app` in Finder, then bring an Office app to the front. Look for **⌥** near the clock. If the menu bar is hidden, move to the top edge of the display.
+2. Choose one download above. For the PKG, open it and follow Installer. For the DMG, open the image, press **Shift-Command-H** in Finder, then drag **AltKeysLite.app** into the Applications folder in your home folder. Create that folder if needed, then eject the image. Both methods install for your account.
+3. Open `~/Applications/AltKeysLite.app` in Finder, then bring an Office app to the front. Look for **⌥** near the clock. If the menu bar is hidden, move to the top edge of the display.
 4. Check the status. **Active ✓ (PowerPoint)** means the process-specific keyboard handler is enabled. It does not guarantee that every Office control is usable. Test on disposable content before using a shortcut on work files.
 
 **Accessibility.** A signature change can require reapproval under **System Settings → Privacy & Security → Accessibility**, also called **Device Control and Data Access**. Follow the Mac owner’s approval process for this app only. Leave Input Monitoring alone unless macOS asks. A managed device may require IT. Keep Gatekeeper and other protections enabled.
