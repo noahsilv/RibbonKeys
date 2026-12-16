@@ -3,16 +3,18 @@
 <p align="center"><strong>Windows-style ribbon shortcuts for Mac, with an Office preview for Word and PowerPoint.</strong><br>Tap <kbd>⌥ Option</kbd>, read the letters over the ribbon, then type the command you want.</p>
 <p align="center"><a href="#choose-your-mac-helper">Choose a helper</a> · <a href="docs/Shortcuts.md">Shortcut reference</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="docs/Review.md">Testing and code review</a></p>
 
+**[Download AltKeysLite 1.1.0 for Apple silicon](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0.pkg)** · Developer ID signed and Apple notarized · [Install or update](AltKeysLite/README.md#install-or-update)
+
 ## Choose your Mac helper
 
 | What you use | Download | Quick start |
 | --- | --- | --- |
-| Excel, with an installer or drag-and-drop disk image | [RibbonKeys 1.0](#install) | Option → H → O → I to AutoFit a column |
-| PowerPoint, Word, Excel, OneNote or a separate Outlook compose window | [AltKeysLite 1.1.0 Office preview](AltKeysLite/README.md) · [Installer for Apple silicon](https://github.com/noahsilv/RibbonKeys/raw/refs/heads/main/AltKeysLite/installers/AltKeysLite-1.1.0.pkg) | Option → H → G → A for PowerPoint alignment |
+| Excel, with an installer or drag-and-drop disk image | [RibbonKeys 1.0](#install-ribbonkeys-10) | Option → H → O → I to AutoFit a column |
+| PowerPoint, Word, Excel, OneNote or a separate Outlook compose window | [AltKeysLite 1.1.0 Office preview](AltKeysLite/README.md) · [Installer for Apple silicon](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0.pkg) | Option → H → G → A for PowerPoint alignment |
 
 **Run one helper at a time.** AltKeysLite pauses while RibbonKeys is open. Each helper has its own app name and Accessibility entry. An update may require you to reapprove the updated app. Apple notarized the Developer ID–signed AltKeysLite installer. The separate RibbonKeys 1.0 installer is unsigned.
 
-[Office preview release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0-preview.1) · [Searchable Word and PowerPoint guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Preview source and tests](AltKeysLite/)
+[AltKeysLite 1.1.0 release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0) · [Searchable Word and PowerPoint guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Preview source and tests](AltKeysLite/)
 
 ## RibbonKeys for Excel
 
@@ -24,7 +26,7 @@ Enter a long label in A1, press Return and select A1 again. Tap and release **Op
 
 Press one letter at a time. Visible hints stay open while you decide. **Esc** goes back through the helper levels and **Backspace** removes the last letter. Tap Option again or click outside the helper to cancel. To go faster, hold Option while pressing the first tab letter, release it, then finish the sequence.
 
-## Install
+## Install RibbonKeys 1.0
 
 Use desktop Excel on macOS 13 or later. RibbonKeys matches English Office labels and US keyboard positions.
 
@@ -39,7 +41,7 @@ Choose **one** download. Quit any running copy of RibbonKeys or AltKeysLite from
 
 **Signing status for v1.0**
 
-The app has a local ad hoc signature. Both downloads are unsigned and have no Apple notarization ticket. macOS may block them. If it does, [build from source](#build-from-source). Leave your Mac’s security protections enabled.
+RibbonKeys 1.0 has a local ad hoc signature. Its two downloads are unsigned and have no Apple notarization ticket. macOS may block them. If it does, [build from source](#build-from-source). Leave your Mac’s security protections enabled.
 
 [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/v1.0) · [SHA-256 checksums](https://github.com/noahsilv/RibbonKeys/releases/download/v1.0/SHA256SUMS.txt) · [Package verification and signing](docs/Distribution.md)
 

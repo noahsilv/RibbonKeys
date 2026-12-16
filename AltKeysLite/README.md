@@ -2,7 +2,7 @@
 
 **Office preview 1.1.0** · Apple silicon · macOS 13 or later · English Office ribbons
 
-[Download the notarized installer](https://github.com/noahsilv/RibbonKeys/raw/refs/heads/main/AltKeysLite/installers/AltKeysLite-1.1.0.pkg) · [Search shortcuts offline](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0-preview.1)
+[Download the notarized installer](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0.pkg) · [Search shortcuts offline](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0)
 
 Tap and release <kbd>⌥ Option</kbd> in Office, then press the letters one at a time. Pause to read the icons. For example, select three PowerPoint shapes and type **H G A L** to line up their left edges. In Word, **H K 5** selects 1.5 line spacing.
 
