@@ -2,7 +2,7 @@
 
 **Office preview 1.1.0** · Apple silicon · macOS 13 or later · English Office ribbons
 
-[Download the installer](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-2026.12.15-office-preview-arm64-unsigned.pkg) · [SHA-256 checksum](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-2026.12.15-office-preview-arm64-unsigned.pkg.sha256) · [Search shortcuts offline](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0-preview.1)
+[Download the notarized installer](https://github.com/noahsilv/RibbonKeys/raw/refs/heads/main/AltKeysLite/installers/AltKeysLite-1.1.0.pkg) · [Search shortcuts offline](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0-preview.1)
 
 Tap and release <kbd>⌥ Option</kbd> in Office, then press the letters one at a time. Pause to read the icons. For example, select three PowerPoint shapes and type **H G A L** to line up their left edges. In Word, **H K 5** selects 1.5 line spacing.
 
@@ -85,11 +85,11 @@ Accessibility lets AltKeysLite inspect Office window titles, controls and menu l
 
 ## Install or update
 
-The preview targets **Apple silicon and macOS 13 or later**. The app is ad hoc signed. The installer is unsigned and unnotarized. Use it only where local software is permitted. If macOS blocks a downloaded package, keep your security settings in place. You can [build from source](#build-and-verify) or ask your administrator about an approved distribution.
+AltKeysLite 1.1.0 supports **Apple silicon and macOS 13 or later**. Apple notarized the Developer ID–signed app and installer.
 
 1. Quit RibbonKeys if it is running. Keep a copy of any working `~/Applications/AltKeysLite.app`. With an Office app in front, use the ⌥ menu to quit your existing helper. Leave Office running.
-2. Download both the installer and its checksum to the same folder. In that folder, verify the download with `shasum -a 256 -c AltKeysLite-2026.12.15-office-preview-arm64-unsigned.pkg.sha256`. Open the package in Finder if local policy allows it. It installs one app into your home Applications folder and runs no installer scripts.
-3. Open `~/Applications/AltKeysLite.app` in Finder, then bring an Office app to the front. Look for **⌥** near the clock. If the menu bar is hidden, move to the top edge of the display.
+2. Open the downloaded package in Finder and follow Installer. To verify the download, run `shasum -a 256 AltKeysLite-1.1.0.pkg` and compare the result with `99ab6be11568c2c37ef25b36a5981f925d577329eb782d186f4fbed455116f26`.
+3. Open `/Applications/AltKeysLite.app` in Finder, then bring an Office app to the front. Look for **⌥** near the clock. If the menu bar is hidden, move to the top edge of the display.
 4. Check the status. **Active ✓ (PowerPoint)** means the process-specific keyboard handler is enabled. It does not guarantee that every Office control is usable. Test on disposable content before using a shortcut on work files.
 
 **Accessibility.** A signature change can require reapproval under **System Settings → Privacy & Security → Accessibility**, also called **Device Control and Data Access**. Follow the Mac owner’s approval process for this app only. Leave Input Monitoring alone unless macOS asks. A managed device may require IT. Keep Gatekeeper and other protections enabled.

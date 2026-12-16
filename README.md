@@ -8,9 +8,9 @@
 | What you use | Download | Quick start |
 | --- | --- | --- |
 | Excel, with an installer or drag-and-drop disk image | [RibbonKeys 1.0](#install) | Option → H → O → I to AutoFit a column |
-| PowerPoint, Word, Excel, OneNote or a separate Outlook compose window | [AltKeysLite 1.1.0 Office preview](AltKeysLite/README.md) · [Installer for Apple silicon](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-2026.12.15-office-preview-arm64-unsigned.pkg) | Option → H → G → A for PowerPoint alignment |
+| PowerPoint, Word, Excel, OneNote or a separate Outlook compose window | [AltKeysLite 1.1.0 Office preview](AltKeysLite/README.md) · [Installer for Apple silicon](https://github.com/noahsilv/RibbonKeys/raw/refs/heads/main/AltKeysLite/installers/AltKeysLite-1.1.0.pkg) | Option → H → G → A for PowerPoint alignment |
 
-**Run one helper at a time.** AltKeysLite pauses while RibbonKeys is open. Each helper has its own app name and Accessibility entry. An update may require you to reapprove the updated app. Both downloads use local ad hoc app signatures. The installers are unsigned and have no Apple notarization ticket.
+**Run one helper at a time.** AltKeysLite pauses while RibbonKeys is open. Each helper has its own app name and Accessibility entry. An update may require you to reapprove the updated app. Apple notarized the Developer ID–signed AltKeysLite installer. The separate RibbonKeys 1.0 installer is unsigned.
 
 [Office preview release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0-preview.1) · [Searchable Word and PowerPoint guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) · [Preview source and tests](AltKeysLite/)
 
