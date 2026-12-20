@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-    <title>AltKeysLite · Office preview</title>
+    <title>AltKeysLite for the current user</title>
     <welcome file="Welcome.html" mime-type="text/html"/>
     <conclusion file="Finish.html" mime-type="text/html"/>
     <options customize="never" require-scripts="false" hostArchitectures="arm64"/>

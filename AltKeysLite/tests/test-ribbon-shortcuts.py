@@ -314,6 +314,35 @@ resetTest();optionTap();letters("HEX");check(armed && buffer=="HE" && calls==["t
 check(feed(.keyDown,53) && buffer=="H","Esc one level after HE")
 check(feed(.keyDown,51) && buffer=="","Backspace to root")
 resetTest();optionTap();letters("HE");check(!feed(.keyDown,0,[.maskCommand]) && !armed && calls==["tab Home"],"Cmd+A does not clear")
+for key:Int64 in [0,14,45,32] {
+    resetTest();optionTap();letters("HE")
+    _ = feed(.flagsChanged,58,[.maskAlternate])
+    check(!feed(.keyDown,key,[.maskAlternate]),"fresh Option chord belongs to Excel")
+    _ = feed(.flagsChanged,58)
+    check(!armed && calls==["tab Home"],"Option chord cannot choose Clear All or rearm")
+}
+resetTest();optionTap();letters("HE")
+check(!feed(.keyDown,0,[.maskAlternate]) && !armed && calls==["tab Home"],"missed Option down cannot clear")
+resetTest();_ = feed(.flagsChanged,58,[.maskAlternate])
+for key:Int64 in [4,31,34] {check(feed(.keyDown,key,[.maskAlternate]),"held Option across HOI")}
+_ = feed(.flagsChanged,58)
+check(!armed && calls==["tab Home","press AutoFit Selection"],"held Option AutoFit still executes exactly once")
+resetTest();_ = feed(.flagsChanged,58,[.maskAlternate]);_ = feed(.keyDown,4,[.maskAlternate])
+_ = feed(.flagsChanged,58);letters("E");_ = feed(.flagsChanged,58,[.maskAlternate])
+check(!feed(.keyDown,0,[.maskAlternate]),"re-press after Option-H cancels")
+_ = feed(.flagsChanged,58)
+check(!armed && calls==["tab Home"],"new Option after held tab cannot clear")
+for key:Int64 in [51,53,36,76] {
+    resetTest();optionTap()
+    skipActions=true
+    if key==36 || key==76 { letters("WZMR") }
+    check(feed(.keyDown,key) && !armed,"control key closes hints")
+    simulateRepeat=true
+    check(feed(.keyDown,key) && feed(.keyDown,key),"held control key repeats stay out of Excel")
+    simulateRepeat=false;skipActions=false
+    check(!feed(.keyDown,key),"fresh control key passes through")
+}
+print("PASS fresh Option chords, continuous held shortcuts and control key repeats")
 resetTest();optionTap();letters("HE");NSWorkspace.shared.frontmostApplication=FakeFront(bundleIdentifier:"com.microsoft.Word")
 check(!feed(.keyDown,0) && !armed && calls==["tab Home"],"Excel Clear never runs in Word")
 check(!feed(.flagsChanged,58,[.maskAlternate]) && !feed(.flagsChanged,58) && armed && officeNavigation?.host == .word,"Word enters the Office navigator")

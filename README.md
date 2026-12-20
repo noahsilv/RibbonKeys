@@ -2,7 +2,7 @@
 
 Windows-style ribbon shortcuts for Microsoft Office. For Apple silicon Macs running macOS 13 or later.
 
-[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.dmg)
+[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-1.1.1-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-1.1.1-user.dmg)
 
 Choose either format. Both contain the same Developer ID–signed app and carry Apple notarization tickets. The PKG installs into your home Applications folder. With the DMG, drag AltKeysLite there yourself.
 

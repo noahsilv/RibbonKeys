@@ -1,8 +1,10 @@
 # AltKeysLite for Mac
 
-**Office preview 1.1.0** · Apple silicon · macOS 13 or later · English Office ribbons
+**Office preview 1.1.1** · Apple silicon · macOS 13 or later · English Office ribbons
 
-[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.dmg) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.0)
+[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-1.1.1-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-1.1.1-user.dmg) · [Release notes](https://github.com/noahsilv/RibbonKeys/releases/tag/altkeyslite-v1.1.1)
+
+In 1.1.1, pressing a new Option combination while Excel hints are open cancels the shortcut and passes the combination to Excel. You can still hold Option as you start a tab shortcut. Holding Backspace, Esc, Return or keypad Enter after closing a hint no longer passes repeats through to the workbook.
 
 Tap and release <kbd>⌥ Option</kbd> in Office, then press the letters one at a time. Pause to read the icons. For example, select three PowerPoint shapes and type **H G A L** to line up their left edges. In Word, **H K 5** selects 1.5 line spacing.
 
@@ -10,11 +12,11 @@ The **⌥** menu appears while PowerPoint, Word, Excel, OneNote or Outlook is in
 
 **Choose one helper.** This preview installs as AltKeysLite and updates an existing copy of that app. Quit [RibbonKeys](../README.md) before starting AltKeysLite. Run only one shortcut helper at a time.
 
-**What was checked.** macOS registered one enabled keyboard handler for each foreground test app in turn, first Word and then PowerPoint. It released the handler outside Office. Tests exercised 478 ribbon positions with simulated input, including 111 variable gallery entries represented by placeholders. These checks did not send a physical Option press. Outlook compose was tested in simulation only. See [test coverage](tests/README.md).
+**What was checked.** Tests traversed 593 Excel bindings and exercised 478 Word and PowerPoint ribbon positions with simulated input, including 111 variable gallery entries represented by placeholders. These checks did not send a physical Option press. Outlook compose was tested in simulation only. See [test coverage](tests/README.md).
 
 ## Find a shortcut
 
-Download [the offline guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0-preview.1/AltKeysLite-Shortcuts.html) and open the HTML file in a browser. Choose PowerPoint or Word, then search by name or letters such as `H G A`. The guide includes 193 labeled PowerPoint positions and 174 in Word, plus favorite menu choices. When the letters depend on the visible ribbon, it tells you to follow the hint. [View the guide source](docs/AltKeysLite-Shortcuts.html).
+Download [the offline guide](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-Shortcuts.html) and open the HTML file in a browser. Choose PowerPoint or Word, then search by name or letters such as `H G A`. The guide includes 193 labeled PowerPoint positions and 174 in Word, plus favorite menu choices. When the letters depend on the visible ribbon, it tells you to follow the hint. [View the guide source](docs/AltKeysLite-Shortcuts.html).
 
 ## Align PowerPoint objects
 
@@ -85,14 +87,14 @@ Accessibility lets AltKeysLite inspect Office window titles, controls and menu l
 
 ## Install or update
 
-AltKeysLite 1.1.0 supports **Apple silicon and macOS 13 or later**. Apple notarized the Developer ID–signed app and installer.
+AltKeysLite 1.1.1 supports **Apple silicon and macOS 13 or later**. Apple notarized the Developer ID–signed app and installer.
 
 1. Quit RibbonKeys if it is running. Keep a copy of any working `~/Applications/AltKeysLite.app`. With an Office app in front, use the ⌥ menu to quit your existing helper. Leave Office running.
 2. Choose one download above. For the PKG, open it and follow Installer. For the DMG, open the image, press **Shift-Command-H** in Finder, then drag **AltKeysLite.app** into the Applications folder in your home folder. Create that folder if needed, then eject the image. Both methods install for your account.
 3. Open `~/Applications/AltKeysLite.app` in Finder, then bring an Office app to the front. Look for **⌥** near the clock. If the menu bar is hidden, move to the top edge of the display.
 4. Check the status. **Active ✓ (PowerPoint)** means the process-specific keyboard handler is enabled. It does not guarantee that every Office control is usable. Test on disposable content before using a shortcut on work files.
 
-**Accessibility.** A signature change can require reapproval under **System Settings → Privacy & Security → Accessibility**, also called **Device Control and Data Access**. Follow the Mac owner’s approval process for this app only. Leave Input Monitoring alone unless macOS asks. A managed device may require IT. Keep Gatekeeper and other protections enabled.
+**Accessibility.** Switching from an ad hoc preview to a Developer ID release may require approval once under **System Settings → Privacy & Security → Accessibility**. Update in place and leave the existing entry intact. Later signed releases use the same [code identity](https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements/), so macOS should normally recognize them. Managed device policy can still require IT approval. Leave Input Monitoring alone unless macOS asks.
 
 **Startup.** Leave the helper running when quitting Office. It reconnects when a supported app comes back to the foreground. To start it at sign-in, optionally add the installed app under **System Settings → General → Login Items & Extensions → Open at Login**. The installer makes no login-item changes. To quit the helper, bring an Office app forward first.
 
@@ -106,11 +108,15 @@ Use the Xcode command line tools on an Apple silicon Mac. From the repository ro
 cd AltKeysLite
 make build
 make test
-make package
-make verify-package
 ```
 
-Outputs go to `.build/`. The tests use local controls and in-memory input. They do not drive a live Office session. The packaging check expands the installer, verifies its per-user domain, payload and app signature, and checks the SHA-256 sidecar. Building or testing does not install a helper.
+Outputs go to `.build/`. The tests use local controls and in-memory input. They do not drive a live Office session. Use `make package` and `make verify-package` only to test unsigned development packaging. Installing that preview over a Developer ID release can invalidate Accessibility approval.
+
+### Signed updates
+
+From the full repository, set `DEVELOPER_ID_APPLICATION`, `DEVELOPER_ID_INSTALLER` and `NOTARY_PROFILE` using the [signing setup](../docs/Distribution.md#sign-and-notarize-a-future-release). In the `AltKeysLite` directory run `make release`, then `make verify-release`. Only the release build uploads the app and package to Apple for notarization. Verification uses the finished package and its SHA-256 sidecar. Neither command installs the app.
+
+The release build checks the [designated requirement extracted from signed 1.1.0](package/DeveloperID.requirement) before submission and again on the packaged app. It stops if the identity changes. Verification also checks both notarization tickets, Gatekeeper, the sole current-user domain, the app payload and the absence of installer scripts.
 
 The [input loop](AltKeysLite.swift) queues Office operations on a worker. [Key assignment](OfficeKeys.swift), [Office navigation](OfficeRibbon.swift) and [artwork](OfficeResources.swift) are separate. A window change, modal editor, stalled request or superseded command prevents further dispatch where detectable. Office can still finish an action it already accepted. If a native menu appears after you cancel and stays open, use Esc to close it. The helper leaves an unrecognized popup alone.
 

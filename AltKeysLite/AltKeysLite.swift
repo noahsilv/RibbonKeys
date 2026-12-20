@@ -2241,6 +2241,7 @@ func restoreGridFocus(pid: pid_t, force: Bool = false) {
 // MARK: - State Machine
 
 var optionDown = false
+var heldExcelTab = false
 var optionOwner: pid_t?
 var consumedShortcutKey: Int64?
 var otherKeyUsed = false
@@ -4000,6 +4001,7 @@ func disarm(dismissKeyTips: Bool = true) {
 
 func resetKeyboardState() {
     optionDown = false
+    heldExcelTab = false
     otherKeyUsed = false
     optionOwner = nil
     consumedShortcutKey = nil
@@ -4135,6 +4137,7 @@ let callback: CGEventTapCallBack = { _, type, event, _ in
             }
         } else if optionDown {
             optionDown = false
+            heldExcelTab = false
             if !otherKeyUsed {
                 if armed {
                     disarm(dismissKeyTips: officeNavigation != nil || (!buffer.isEmpty && menuHints[buffer] == nil && ribbonLevel(buffer) == nil))
@@ -4154,9 +4157,10 @@ let callback: CGEventTapCallBack = { _, type, event, _ in
     }
 
     if type == .keyDown {
-        // Command and Control chords must never complete a pending ribbon
-        // action, especially a destructive command such as Clear All.
-        if event.flags.contains(.maskCommand) || event.flags.contains(.maskControl) {
+        // Only the original Option press that started an Excel tab can
+        // continue a shortcut. A fresh Option+A in Clear must not clear cells.
+        let newOptionChord = armed && !heldExcelTab && (optionDown || event.flags.contains(.maskAlternate))
+        if event.flags.contains(.maskCommand) || event.flags.contains(.maskControl) || newOptionChord {
             otherKeyUsed = true
             if armed { disarm(dismissKeyTips: false) } else if optionOwner != nil { cancelCommands() }
             return Unmanaged.passUnretained(event)
@@ -4184,6 +4188,7 @@ let callback: CGEventTapCallBack = { _, type, event, _ in
                 default: tabLetter = "U"
                 }
                 otherKeyUsed = true
+                heldExcelTab = true
                 consumedShortcutKey = keycode
                 currentTurn = OfficeTurn(commandBatch)
                 armed = true
@@ -4241,11 +4246,13 @@ let callback: CGEventTapCallBack = { _, type, event, _ in
         }
         if armed && (keycode == 53 || keycode == 51) &&
             (buffer.isEmpty || buffer == "J" || ribbonLevel(buffer) != nil || menuHints[buffer] != nil) {
+            consumedShortcutKey = keycode
             backOneLevel(pid: front.processIdentifier, backspace: keycode == 51)
             return nil
         }
         if keycode == 53 || keycode == 51 {
             disarm(dismissKeyTips: false)
+            if keycode == 51 { consumedShortcutKey = keycode }
             return keycode == 53 ? Unmanaged.passUnretained(event) : nil
         }
 
@@ -4268,6 +4275,7 @@ let callback: CGEventTapCallBack = { _, type, event, _ in
 
         guard ch.count == 1, ch.first!.isLetter || ch.first!.isNumber else {
             if keycode == 36 || keycode == 76 { // Return or Enter key
+                consumedShortcutKey = keycode
                 // A binding that is also a prefix can be accepted explicitly.
                 if let action = sequences[buffer] {
                     finish(buffer)

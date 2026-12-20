@@ -3,7 +3,7 @@ SWIFTC = /usr/bin/swiftc
 SOURCES = AltKeysLite.swift OfficeKeys.swift OfficeRibbon.swift OfficeResources.swift
 SWIFTFLAGS = -target arm64-apple-macos13.0 -warnings-as-errors -parse-as-library
 
-.PHONY: build test package verify-package
+.PHONY: build test package verify-package release verify-release
 
 build: .build/AltKeysLite
 
@@ -27,7 +27,14 @@ test:
 	.build/test-ribbon-artwork
 
 package: build
+	@echo "Development preview only. Use make release for updates that preserve the Developer ID identity."
 	$(PYTHON) -B package/make-package.py
 
 verify-package:
 	$(PYTHON) -B package/make-package.py --verify
+
+release: build
+	$(PYTHON) -B package/make-package.py --release
+
+verify-release:
+	$(PYTHON) -B package/make-package.py --release --verify

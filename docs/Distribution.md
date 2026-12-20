@@ -1,6 +1,6 @@
 # Distribution for macOS
 
-[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.0/AltKeysLite-1.1.0-user.dmg) · [AltKeysLite installation instructions](../AltKeysLite/README.md#install-or-update)
+[Download PKG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-1.1.1-user.pkg) · [Download DMG](https://github.com/noahsilv/RibbonKeys/releases/download/altkeyslite-v1.1.1/AltKeysLite-1.1.1-user.dmg) · [AltKeysLite installation instructions](../AltKeysLite/README.md#install-or-update)
 
 ## Legacy RibbonKeys source builds
 
